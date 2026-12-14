@@ -201,8 +201,8 @@ details { margin-top: 10px; } summary { cursor: pointer; }
   .shell { flex-direction: column; }
   .side { width: auto; height: auto; position: sticky; top: 0; z-index: 20; background: var(--paper); border-right: none; border-bottom: 1px solid var(--line);
           padding: 10px 0 0; gap: 6px; flex-direction: column; }
-  .logo { font-size: 24px; padding: 0 16px; }
-  .logo span { display: inline; }
+  .side .logo { font-size: 24px; padding: 0 16px; }
+  .side .logo span { display: inline; }
   .side nav { flex-direction: row; overflow-x: auto; gap: 4px; padding: 0 12px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .side nav::-webkit-scrollbar { display: none; }
   .side nav a { font-size: 14px; padding: 8px 12px; white-space: nowrap; flex-shrink: 0; }
