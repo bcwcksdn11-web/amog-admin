@@ -145,6 +145,7 @@ tr.dim td { color: var(--grey); }
   .main { padding: 18px; } .stats { grid-template-columns: repeat(2, 1fr); } .detail-grid { grid-template-columns: 1fr; }
 }
 
+.nav-logout { display: none; }
 /* 초보 운영자용 안내 */
 .nav-count { margin-left: 6px; background: var(--accent); color: #fff; border-radius: 99px; font-size: 11px; padding: 1px 7px; font-weight: 700; }
 nav a.on .nav-count { background: #fff; color: var(--ink); }
@@ -193,3 +194,41 @@ details { margin-top: 10px; } summary { cursor: pointer; }
 .cm-comments { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
 .cm-c { display: flex; flex-direction: column; gap: 3px; padding-left: 10px; border-left: 2px solid var(--line); }
 .cm-c.dim { opacity: .55; }
+
+/* 휴대폰 폭 (관리자 앱 '아모그 관리' WebView, 2026-12-14): 왼쪽 메뉴 → 위쪽 가로 메뉴, 표는 옆으로 밀어 보기 */
+@media (max-width: 640px) {
+  html, body { font-size: 15px; -webkit-text-size-adjust: 100%; }
+  .shell { flex-direction: column; }
+  .side { width: auto; height: auto; position: sticky; top: 0; z-index: 20; background: var(--paper); border-right: none; border-bottom: 1px solid var(--line);
+          padding: 10px 0 0; gap: 6px; flex-direction: column; }
+  .logo { font-size: 24px; padding: 0 16px; }
+  .logo span { display: inline; }
+  .side nav { flex-direction: row; overflow-x: auto; gap: 4px; padding: 0 12px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .side nav::-webkit-scrollbar { display: none; }
+  .side nav a { font-size: 14px; padding: 8px 12px; white-space: nowrap; flex-shrink: 0; }
+  .side-foot { display: none; }
+  .side nav a.nav-logout { display: block; color: var(--grey); }
+  .main { padding: 16px 16px 60px; }
+  .page-head { flex-direction: column; align-items: stretch; gap: 10px; }
+  .page-head .chips { flex-wrap: nowrap; overflow-x: auto; }
+  .table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table td, .table th { padding: 10px 8px; }
+  .todo-row, .stats, .detail-grid, .photo-actions { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .post-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .profile-top { flex-direction: column; }
+  .kv, .kv.wide { grid-template-columns: 84px 1fr; }
+  .report-head, .cand-main { flex-direction: column; gap: 6px; }
+  .cand-side { align-items: flex-start; flex-direction: row; }
+  .msg { max-width: 85%; }
+  .modal { width: 100%; max-width: 94vw; padding: 20px; }
+  .toasts { left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .login-card { width: 100%; padding: 32px 20px; }
+  .search { flex-wrap: wrap; }
+  input, textarea, select { font-size: 16px; } /* iOS 확대 방지 */
+  .btn { padding: 10px 14px; } .btn.small { padding: 7px 11px; }
+  .empty { padding: 32px 8px; }
+}
+/* 관리자 앱 안: 로그아웃은 메뉴 맨 끝 대신 내 기기 잠금이 대신하므로 아래 안내만 숨김 */
+.in-app .side-foot .tiny { display: none; }
